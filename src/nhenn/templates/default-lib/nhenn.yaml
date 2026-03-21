@@ -1,0 +1,30 @@
+version: 1
+
+project:
+  name: __PROJECT_NAME__
+  type: lib
+  language: cpp
+
+build:
+  system: cmake
+  build_dir: .nhenn/build/default
+  profile: debug
+
+test:
+  enabled: true
+
+format:
+  enabled: true
+  paths:
+    - src
+    - include
+    - tests
+
+targets:
+  default: native
+  items:
+    native:
+      kind: native
+
+toolchain:
+  cmake_minimum: "3.16"

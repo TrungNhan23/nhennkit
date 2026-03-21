@@ -1,0 +1,74 @@
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+import sys
+
+from nhenn import __version__
+from nhenn.cli.commands import build as build_cmd
+from nhenn.cli.commands import format as format_cmd
+from nhenn.cli.commands import new as new_cmd
+from nhenn.cli.commands import test as test_cmd
+from nhenn.domain.errors import NhennError
+from nhenn.utils.logging import Logger
+
+
+def _templates_root() -> Path:
+    return Path(__file__).resolve().parents[1] / "templates"
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="nhenn", description="NhennKit CLI")
+    parser.add_argument("--version", action="version", version=f"nhenn {__version__}")
+    parser.add_argument("--verbose", action="store_true", help="enable verbose output")
+    parser.add_argument("--quiet", action="store_true", help="reduce non-essential output")
+
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    new_parser = subparsers.add_parser("new", help="create a new project")
+    new_parser.add_argument("name")
+    new_parser.add_argument("--type", choices=["app", "lib"], default="lib")
+    new_parser.add_argument("--template", default="default")
+    new_parser.add_argument("--dir", default=None)
+    new_parser.set_defaults(handler=lambda args, logger: new_cmd.run(args, logger, _templates_root()))
+
+    build_parser_ = subparsers.add_parser("build", help="configure and build the project")
+    build_parser_.add_argument("--build-dir", default=None)
+    build_parser_.add_argument("--clean", action="store_true")
+    build_parser_.add_argument("-j", "--jobs", type=int, default=None)
+    build_parser_.set_defaults(handler=build_cmd.run)
+
+    test_parser = subparsers.add_parser("test", help="build and run tests")
+    test_parser.add_argument("--build-dir", default=None)
+    test_parser.add_argument("--no-build", action="store_true")
+    test_parser.add_argument("--verbose", action="store_true")
+    test_parser.set_defaults(handler=test_cmd.run)
+
+    format_parser = subparsers.add_parser("format", help="run clang-format")
+    format_parser.add_argument("--check", action="store_true")
+    format_parser.add_argument("--files", nargs="+")
+    format_parser.set_defaults(handler=format_cmd.run)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    logger = Logger(verbose=getattr(args, "verbose", False), quiet=getattr(args, "quiet", False))
+    try:
+        return args.handler(args, logger)
+    except NhennError as exc:
+        logger.error(f"error: {exc.message}")
+        if exc.cause:
+            logger.error(f"cause: {exc.cause}")
+        if exc.hint:
+            logger.error(f"hint: {exc.hint}")
+        return exc.exit_code
+    except KeyboardInterrupt:
+        logger.error("error: interrupted")
+        return 130
+
+
+if __name__ == "__main__":
+    sys.exit(main())
