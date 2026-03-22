@@ -20,5 +20,5 @@ def run(args, logger) -> int:
         config=config,
         options=BuildOptions(build_dir=build_dir, clean=args.clean, jobs=args.jobs),
     )
-    logger.info(f"build succeeded: {build_dir}")
+    logger.info(f"Build succeeded: {build_dir}")
     return 0

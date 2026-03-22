@@ -11,11 +11,15 @@ class Logger:
 
     def info(self, message: str) -> None:
         if not self.quiet:
-            print(message)
+            print(f"[Info] {message}")
 
     def debug(self, message: str) -> None:
         if self.verbose and not self.quiet:
-            print(f"[debug] {message}")
+            print(f"[Debug] {message}")
+
+    def warning(self, message: str) -> None:
+        if not self.quiet:
+            print(f"[Warning] {message}")
 
     def error(self, message: str) -> None:
-        print(message, file=sys.stderr)
+        print(f"[Error] {message}", file=sys.stderr)
