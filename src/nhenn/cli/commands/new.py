@@ -15,9 +15,9 @@ def run(args, logger, templates_root: Path) -> int:
             directory=Path(args.dir).resolve() if args.dir else None,
         )
     )
-    logger.info(f"created project: {args.name}")
-    logger.info(f"location: {destination}")
-    logger.info("next steps:")
+    logger.info(f"Created project: {args.name}")
+    logger.info(f"Location: {destination}")
+    logger.info("Next steps:")
     logger.info(f"  cd {destination}")
     logger.info("  nhenn build")
     logger.info("  nhenn test")

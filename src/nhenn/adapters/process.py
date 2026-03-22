@@ -38,7 +38,6 @@ class ProcessRunner:
                 list(cmd),
                 cwd=str(cwd) if cwd else None,
                 text=True,
-                capture_output=True,
                 check=False,
             )
         except OSError as exc:

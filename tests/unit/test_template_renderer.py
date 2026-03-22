@@ -1,5 +1,3 @@
-from pathlib import Path
-
 from nhenn.services.template_renderer import validate_project_name
 
 

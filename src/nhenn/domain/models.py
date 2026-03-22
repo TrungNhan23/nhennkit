@@ -24,4 +24,4 @@ class ProjectConfig:
     format_enabled: bool = True
     format_paths: list[str] = field(default_factory=lambda: ["src", "include", "tests"])
     target_default: str = "native"
-    cmake_minimum: str = "3.20"
+    cmake_minimum: str = "3.16"

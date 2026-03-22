@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from pathlib import Path
-import shutil
 
 from nhenn.domain.errors import ValidationError
 
@@ -10,12 +9,18 @@ PLACEHOLDER = "__PROJECT_NAME__"
 
 
 def validate_project_name(name: str) -> str:
-    allowed = set("abcdefghijklmnopqrstuvwxyz0123456789_-")
-    if not name or any(ch not in allowed for ch in name.lower()) or name != name.lower() or " " in name:
+    allowed = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-")
+    if (
+        not name
+        or any(ch not in allowed for ch in name.lower())
+        or " " in name
+        or not name[0].isalpha()
+    ):
         raise ValidationError(
             f'invalid project name "{name}"',
-            hint="use lowercase letters, numbers, '-' or '_'",
+            hint="must start with a letter; use lowercase letters, numbers, '-' or '_'",
         )
+
     return name
 
 
