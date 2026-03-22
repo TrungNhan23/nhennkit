@@ -10,7 +10,7 @@ from nhenn.cli.commands import build as build_cmd
 from nhenn.cli.commands import format as format_cmd
 from nhenn.cli.commands import new as new_cmd
 from nhenn.cli.commands import test as test_cmd
-from nhenn.cli.commands import completion as completion_cmd
+# from nhenn.cli.commands import completion as completion_cmd
 from nhenn.cli.commands import setup as setup_cmd
 from nhenn.domain.errors import NhennError
 from nhenn.utils.logging import Logger

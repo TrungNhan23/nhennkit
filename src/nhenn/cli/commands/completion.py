@@ -1,4 +1,3 @@
-import sys
 
 def bash_completion():
     return """

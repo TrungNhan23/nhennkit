@@ -1,5 +1,4 @@
 import subprocess
-import shutil
 from pathlib import Path
 
 import nhenn.utils.logging as logging
