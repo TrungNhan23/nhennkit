@@ -44,7 +44,7 @@ def load_config(path: Path) -> ProjectConfig:
         raise ConfigError("format.paths must be a list of strings")
 
     return ProjectConfig(
-        version=int(version),
+        version=str(version),
         name=str(project["name"]),
         project_type=str(project["type"]),
         language=str(project["language"]),

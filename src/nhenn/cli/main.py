@@ -7,7 +7,8 @@ import sys
 from nhenn import __version__
 from nhenn.services import logo_runner
 from nhenn.cli.commands import build as build_cmd
-from nhenn.cli.commands import format as format_cmd
+from nhenn.cli.commands import clang_format as format_cmd
+from nhenn.cli.commands import clang_tidy as tidy_check_cmd
 from nhenn.cli.commands import new as new_cmd
 from nhenn.cli.commands import test as test_cmd
 # from nhenn.cli.commands import completion as completion_cmd
@@ -52,6 +53,11 @@ def build_parser() -> argparse.ArgumentParser:
     format_parser.add_argument("--check", action="store_true", help="check formatting without making changes")
     format_parser.add_argument("--files", nargs="+", help="files to format")
     format_parser.set_defaults(handler=format_cmd.run)
+
+    tidy_check_parser = subparsers.add_parser("tidy", help="run clang-tidy")
+    tidy_check_parser.add_argument("--fix", action="store_true", help="apply fixes automatically")
+    tidy_check_parser.add_argument("--files", nargs="+", help="files to check")
+    tidy_check_parser.set_defaults(handler=tidy_check_cmd.run)
 
     # completion_parser = subparsers.add_parser("completion", help="generate shell completion")
     # completion_parser.add_argument("--shell", choices=["bash"], default="bash")
