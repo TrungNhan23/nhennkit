@@ -1,4 +1,4 @@
-version: 1
+version: 0.0.1
 
 project:
   name: __PROJECT_NAME__
@@ -26,4 +26,4 @@ targets:
       kind: native
 
 toolchain:
-  cmake_minimum: "3.20"
+  cmake_minimum: "3.16"
