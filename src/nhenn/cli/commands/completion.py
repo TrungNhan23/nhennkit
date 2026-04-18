@@ -1,25 +1,28 @@
 
-def bash_completion():
-    return """
-    _nhenn_completion()
-    {
-        local cur prev opts
-        COMPREPLY=()
-        cur="${COMP_WORDS[COMP_CWORD]}"
-        opts="new build test format"
+_ACTIVATE_INSTRUCTIONS = {
+    "bash": 'eval "$(register-python-argcomplete nhenn)"',
+    "zsh": 'eval "$(register-python-argcomplete nhenn)"',
+    "fish": "register-python-argcomplete --shell fish nhenn | source",
+}
 
-        if [[ ${COMP_CWORD} == 1 ]]; then
-            COMPREPLY=( $(compgen -W "${opts}" -- ${cur}) )
-            return 0
-        fi
-    }
-    complete -F _nhenn_completion nhenn
-    """
+_PROFILE_FILE = {
+    "bash": "~/.bashrc",
+    "zsh": "~/.zshrc",
+    "fish": "~/.config/fish/config.fish",
+}
+
 
 def run(arg, logger):
-    if arg.shell == "bash":
-        print(bash_completion())
-    else:
-        logger.error(f"shell completion not supported for {arg.shell}")
+    shell = arg.shell
+    cmd = _ACTIVATE_INSTRUCTIONS.get(shell)
+    if cmd is None:
+        logger.error(f"shell completion not supported for {shell}")
         return 1
+
+    profile = _PROFILE_FILE[shell]
+    print(f"# Add this line to your {profile} to enable tab completion:")
+    print(f"  {cmd}")
+    print()
+    print("# Or activate for the current session only:")
+    print(f"  {cmd}")
     return 0

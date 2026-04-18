@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 import sys
 
+import argcomplete
 from nhenn import __version__
 from nhenn.services import logo_runner
 from nhenn.cli.commands import build as build_cmd
@@ -11,7 +12,7 @@ from nhenn.cli.commands import clang_format as format_cmd
 from nhenn.cli.commands import clang_tidy as tidy_check_cmd
 from nhenn.cli.commands import new as new_cmd
 from nhenn.cli.commands import test as test_cmd
-# from nhenn.cli.commands import completion as completion_cmd
+from nhenn.cli.commands import completion as completion_cmd
 from nhenn.cli.commands import setup as setup_cmd
 from nhenn.domain.errors import NhennError
 from nhenn.utils.logging import Logger
@@ -59,13 +60,14 @@ def build_parser() -> argparse.ArgumentParser:
     tidy_check_parser.add_argument("--files", nargs="+", help="files to check")
     tidy_check_parser.set_defaults(handler=tidy_check_cmd.run)
 
-    # completion_parser = subparsers.add_parser("completion", help="generate shell completion")
-    # completion_parser.add_argument("--shell", choices=["bash"], default="bash")
-    # completion_parser.set_defaults(handler=completion_cmd.run)
+    completion_parser = subparsers.add_parser("completion", help="print shell completion activation instructions")
+    completion_parser.add_argument("--shell", choices=["bash", "zsh", "fish"], default="bash")
+    completion_parser.set_defaults(handler=completion_cmd.run)
 
     setup_parser = subparsers.add_parser("setup", help="setup project dependencies(currently it not be implemented and can be used in version 1.2.0+)")
     setup_parser.set_defaults(handler=setup_cmd.run)
 
+    argcomplete.autocomplete(parser)
     return parser
 
 

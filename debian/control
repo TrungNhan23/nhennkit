@@ -1,0 +1,6 @@
+Package: nhennkit
+Version: 0.0.1
+Architecture: all
+Maintainer: nhenn user
+Description: NhennKit CLI for C/C++ native and embedded-oriented workflows
+Depends: python3 (>= 3.8), python3-yaml, python3-argcomplete, bash-completion
